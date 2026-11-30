@@ -501,6 +501,24 @@ a {
 }
 .about-copy p:last-child { margin-bottom: 0; }
 
+.about-copy ul {
+  margin: 0 0 1.1rem;
+  padding-left: 1.25rem;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+.about-copy li { margin-bottom: 0.3rem; }
+.about-copy ul:last-child { margin-bottom: 0; }
+
+.about-copy a {
+  color: var(--local-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+.about-copy a:hover,
+.about-copy a:focus-visible { text-decoration-thickness: 2.5px; }
+
 @media (max-width: 640px) {
   .about-grid {
     grid-template-columns: 1fr;
