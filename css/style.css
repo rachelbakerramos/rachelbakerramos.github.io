@@ -439,50 +439,11 @@ a {
 /* ============================================
    ABOUT
    ============================================ */
-.news-blurb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.9rem;
-  background: var(--paper-raised);
-  border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 5px 5px 0 var(--local-accent, var(--accent-research));
-  padding: 1rem 1.25rem;
-  margin-top: 2rem;
-}
 
-.news-blurb-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #7DD3FC;
-  background: var(--ink);
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.news-blurb-star {
-  font-size: 1.35em;
-  line-height: 1;
-  transform: translateY(-1.5px);
-  display: inline-block;
-}
-
-.news-blurb p {
-  margin: 0;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
+/* Three columns: photo + lists | bio | news card */
 .about-grid {
   display: grid;
-  grid-template-columns: 260px 1fr; /* width of photo / news blurb side of about section */
+  grid-template-columns: 260px 1fr 220px; /* left column width | bio | news card width */
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
 }
@@ -494,6 +455,50 @@ a {
   box-shadow: 6px 6px 0 var(--local-accent, var(--ink));
 }
 
+/* Left column: photo, then the Awards and Fellowships lists */
+.about-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Small list headings. The .about-side prefix is needed so this beats the
+   site-wide ".section h3" rule */
+.about-side .honors-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);   /* use var(--ink) for stronger contrast */
+  margin: 0 0 0.5rem;
+}
+
+.honors-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.78rem;       /* increase if it's too small */
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.honors-list li { margin-bottom: 0.4rem; }
+
+.honors-year {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--local-accent, var(--ink));
+  margin-right: 0.3rem;
+}
+
+/* Right column: news card. The .about-grid prefix overrides the
+   margin-left:auto that .resource-rail uses on project pages */
+.about-grid .about-rail {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Bio text (unchanged) */
 .about-copy p {
   margin: 0 0 1.1rem;
   color: var(--ink-soft);
@@ -519,24 +524,17 @@ a {
 .about-copy a:hover,
 .about-copy a:focus-visible { text-decoration-thickness: 2.5px; }
 
+/* Medium screens: the news card drops under the bio */
+@media (max-width: 1000px) {
+  .about-grid { grid-template-columns: 260px 1fr; }
+  .about-grid .about-rail { grid-column: 2; }
+}
+
+/* Phones: one column. This must stay AFTER the 1000px block above */
 @media (max-width: 640px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-  .about-photo {
-    max-width: 200px;
-  }
-}
-
-.about-side {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.about-side .news-blurb {
-  margin: 0;                /* clears any top margin it had when it sat below the grid */
-  box-shadow: 4px 4px 0 var(--local-accent, var(--accent-research));
+  .about-grid { grid-template-columns: 1fr; }
+  .about-grid .about-rail { grid-column: auto; }
+  .about-photo { max-width: 200px; }
 }
 
 /* ============================================
