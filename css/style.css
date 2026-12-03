@@ -482,7 +482,7 @@ a {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 260px 1fr; /* width of photo / news blurb side of about section */
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
 }
