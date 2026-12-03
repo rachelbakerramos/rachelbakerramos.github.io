@@ -528,6 +528,17 @@ a {
   }
 }
 
+.about-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-side .news-blurb {
+  margin: 0;                /* clears any top margin it had when it sat below the grid */
+  box-shadow: 4px 4px 0 var(--local-accent, var(--accent-research));
+}
+
 /* ============================================
    PROJECT GRID
    ============================================ */
