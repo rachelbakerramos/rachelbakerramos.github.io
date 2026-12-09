@@ -143,6 +143,26 @@ a {
   backdrop-filter: blur(8px);
 }
 
+/* Striped bar under the top menu: stripes with see-through gaps */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 24px;                 /* bar thickness */
+  pointer-events: none;
+  /* Stripe color: a soft tint of your ink color, so it reads on every section.
+     Raise 14% for bolder stripes, or swap the whole color-mix(...) for var(--bg-about) for a solid teal */
+  --stripe: color-mix(in srgb, var(--ink) 14%, transparent);
+  background: linear-gradient(to bottom,
+    transparent 0px,    transparent 2px,
+    var(--stripe) 2px,  var(--stripe) 12px,
+    transparent 12px,   transparent 16px,
+    var(--stripe) 16px, var(--stripe) 22px,
+    transparent 22px,   transparent 24px);
+}
+
 .header-inner {
   max-width: var(--max-width);
   margin: 0 auto;
