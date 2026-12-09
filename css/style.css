@@ -443,9 +443,10 @@ a {
 /* Three columns: photo + lists | bio | news card */
 .about-grid {
   display: grid;
-  grid-template-columns: 260px 1fr 220px; /* left column width | bio | news card width */
+  grid-template-columns: 260px 1fr; /* left column width | bio */
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
+  position: relative;  /* lets the news card position itself against this box */
 }
 
 .about-photo {
@@ -491,11 +492,22 @@ a {
   margin-right: 0.3rem;
 }
 
-/* Right column: news card. The .about-grid prefix overrides the
-   margin-left:auto that .resource-rail uses on project pages */
+/* News card: by default (narrower screens) it sits under the bio */
 .about-grid .about-rail {
+  grid-column: 2;
   margin-left: 0;
   width: 100%;
+  max-width: 220px;
+}
+
+/* Wide screens: card moves out into the right gutter, like on project pages */
+@media (min-width: 1500px) {   /* lower this if your screen has room; raise it if the card gets cut off */
+  .about-grid .about-rail {
+    position: absolute;
+    top: 0;                    /* aligned with the top of the photo; add e.g. 3rem to push it down */
+    left: calc(100% + 1.5rem); /* distance from the bio column; change 1.5rem to move closer or farther */
+    width: 220px;
+  }
 }
 
 /* Bio text (unchanged) */
@@ -524,16 +536,10 @@ a {
 .about-copy a:hover,
 .about-copy a:focus-visible { text-decoration-thickness: 2.5px; }
 
-/* Medium screens: the news card drops under the bio */
-@media (max-width: 1000px) {
-  .about-grid { grid-template-columns: 260px 1fr; }
-  .about-grid .about-rail { grid-column: 2; }
-}
-
-/* Phones: one column. This must stay AFTER the 1000px block above */
+/* Phones: one column. Keep this AFTER the rules above */
 @media (max-width: 640px) {
   .about-grid { grid-template-columns: 1fr; }
-  .about-grid .about-rail { grid-column: auto; }
+  .about-grid .about-rail { grid-column: auto; max-width: none; }
   .about-photo { max-width: 200px; }
 }
 
