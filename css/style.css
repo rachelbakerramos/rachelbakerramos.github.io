@@ -440,13 +440,12 @@ a {
    ABOUT
    ============================================ */
 
-/* Three columns: photo + lists | bio | news card */
+/* Photo + lists | bio. (The news card sits in its own column outside this grid; see .about-rail below) */
 .about-grid {
   display: grid;
   grid-template-columns: 260px 1fr; /* left column width | bio */
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
-  position: relative;  /* lets the news card position itself against this box */
 }
 
 .about-photo {
@@ -492,21 +491,35 @@ a {
   margin-right: 0.3rem;
 }
 
-/* News card: by default (narrower screens) it sits under the bio */
-.about-grid .about-rail {
-  grid-column: 2;
-  margin-left: 0;
-  width: 100%;
+/* News cards. Default (narrower screens): they sit below the bio */
+.about-rail {
+  margin: 2rem 0 0;
+  position: static;
   max-width: 220px;
 }
 
-/* Wide screens: card moves out into the right gutter, like on project pages */
-@media (min-width: 1500px) {   /* lower this if your screen has room; raise it if the card gets cut off */
-  .about-grid .about-rail {
-    position: absolute;
-    top: 0;                    /* aligned with the top of the photo; add e.g. 3rem to push it down */
-    left: calc(100% + 1.5rem); /* distance from the bio column; change 1.5rem to move closer or farther */
-    width: 220px;
+/* Wide screens: the About section becomes three columns:
+   [empty left spacer] [middle = same width as other sections] [right gutter: cards] */
+@media (min-width: 1400px) {          /* below this width the right column is too narrow for a card */
+  section#about .section-inner {
+    display: grid;
+    max-width: none;                  /* let the section span the full window width */
+    padding-inline: 12px;             /* small side padding so the right column has room */
+    grid-template-columns:
+      minmax(0, 1fr)                                          /* left spacer */
+      minmax(0, calc(var(--max-width) - 2 * var(--gutter)))   /* middle: matches other sections */
+      minmax(0, 1fr);                                         /* right gutter */
+  }
+
+  /* Everything in the section (heading, photo + bio) goes in the middle column */
+  section#about .section-inner > * { grid-column: 2; }
+
+  /* The cards go in the right column, level with the photo and bio */
+  section#about .section-inner > .about-rail {
+    grid-column: 3;
+    grid-row: 2;                      /* row 1 is the "About Me" heading */
+    margin: 0 0 0 1rem;               /* gap between the bio and the cards */
+    max-width: 220px;                 /* card width */
   }
 }
 
@@ -539,7 +552,7 @@ a {
 /* Phones: one column. Keep this AFTER the rules above */
 @media (max-width: 640px) {
   .about-grid { grid-template-columns: 1fr; }
-  .about-grid .about-rail { grid-column: auto; max-width: none; }
+  .about-rail { max-width: none; }
   .about-photo { max-width: 200px; }
 }
 
